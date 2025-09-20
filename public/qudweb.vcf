@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Qudus;Dada;;;
+FN:Qudus Dada
+ORG:Qudweb Computer Technology
+TITLE:CEO / Solution Provider
+TEL;TYPE=work,voice:+2348101769497
+EMAIL;TYPE=work:Qudus.dada@speednet.com.ng
+ADR;TYPE=work:;;Qudweb Office Address;;;;
+URL:https://qudweb.com.ng
+X-SOCIALPROFILE;type=instagram:https://instagram.com/qudweb
+X-SOCIALPROFILE;type=facebook:https://facebook.com/qudweb
+X-SOCIALPROFILE;type=linkedin:https://linkedin.com/in/qudweb
+X-SOCIALPROFILE;type=whatsapp:https://wa.me/2348101769497
+END:VCARD

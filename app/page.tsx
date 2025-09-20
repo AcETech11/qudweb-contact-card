@@ -1,103 +1,98 @@
+"use client";
+
 import Image from "next/image";
+import { motion } from "framer-motion";
+import {
+  FaPhoneAlt, FaEnvelope, FaWhatsapp, FaDownload,
+  FaInstagram, FaFacebook, FaLinkedin
+} from "react-icons/fa";
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const container = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, staggerChildren: 0.15 } } };
+  const item = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } };
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+  const contacts = [
+    { href: "https://wa.me/2348101769497", icon: FaWhatsapp, label: "WhatsApp", color: "bg-green-600 hover:bg-red-700" },
+    { href: "tel:+2348101769497", icon: FaPhoneAlt, label: "Call", color: "bg-black hover:bg-gray-800" },
+    { href: "mailto:Qudus.dada@speednet.com.ng", icon: FaEnvelope, label: "Email", color: "bg-red-500 hover:bg-red-600" },
+    { href: "/qudweb.vcf", icon: FaDownload, label: "Save Contact", color: "bg-gray-700 hover:bg-black" },
+  ];
+
+  const socials = [
+    { href: "https://www.instagram.com/qudweb/", icon: FaInstagram, label: "Instagram" },
+    { href: "https://www.facebook.com/qudweb", icon: FaFacebook, label: "Facebook" },
+    { href: "https://linkedin.com/in/qudweb", icon: FaLinkedin, label: "LinkedIn" },
+  ];
+
+  return (
+    <main className="flex min-h-screen items-center justify-center p-6">
+      <motion.div
+        variants={container} initial="hidden" animate="visible"
+        className="relative w-full max-w-sm p-8 bg-white dark:bg-gray-900 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-700 flex flex-col items-center"
+      >
+        {/* Logo */}
+        <motion.div variants={item} className="w-32 h-32 overflow-hidden rounded-full border-4 border-red-600 shadow-lg">
           <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+            src="/logo.jpg"
+            alt="Qudweb Logo"
+            width={128}   // can match container size or leave for optimization
+            height={128}
+            className="object-cover w-full h-full"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        </motion.div>
+
+
+        {/* Name */}
+        <motion.h1 variants={item} className="mt-5 text-2xl font-bold text-black dark:text-white font-[Poppins] text-center">
+          Qudweb Computer Technology
+        </motion.h1>
+        <motion.p variants={item} className="mt-1 text-gray-600 dark:text-gray-300 italic text-center">
+          CEO • Solution Provider
+        </motion.p>
+
+        {/* Contacts */}
+        <motion.div variants={item} className="mt-6 w-full flex flex-col gap-3">
+          {contacts.map(({ href, icon: Icon, label, color }, i) => (
+            <a key={i} href={href} target="_blank" rel="noopener noreferrer"
+               className={`${color} flex items-center justify-center gap-3 py-2 rounded-lg text-white font-medium text-sm transition-transform hover:scale-105`}>
+              <Icon size={18}/> {label}
+            </a>
+          ))}
+        </motion.div>
+
+        {/* Socials */}
+          <motion.div variants={item} className="mt-6 flex gap-6">
+            {socials.map(({ href, icon: Icon, label }, i) => {
+              // Map brand colors
+              const brandColor = {
+                Instagram: "text-pink-500",
+                Facebook: "text-blue-600",
+                LinkedIn: "text-blue-700",
+              }[label];
+
+              const brandHover = {
+                Instagram: "hover:text-pink-400",
+                Facebook: "hover:text-blue-500",
+                LinkedIn: "hover:text-blue-500",
+              }[label];
+
+              return (
+                <a
+                  key={i}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className={`${brandColor} ${brandHover} transition-transform hover:scale-125`}
+                >
+                  <Icon size={28} />
+                </a>
+              );
+            })}
+          </motion.div>
+
+      </motion.div>
+    </main>
   );
 }
+
